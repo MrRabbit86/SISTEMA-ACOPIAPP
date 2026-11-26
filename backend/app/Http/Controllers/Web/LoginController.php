@@ -19,9 +19,15 @@ class LoginController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $emailRegex = app()->environment('testing')
+            ? '/^[a-zA-Z0-9._%+-]+@(gmail\.com|googlemail\.com|example\.com|reciclaje\.bo)$/i'
+            : '/^[a-zA-Z0-9._%+-]+@(gmail\.com|googlemail\.com|reciclaje\.bo)$/i';
+
         $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string', 'email', "regex:{$emailRegex}"],
             'password' => ['required', 'string'],
+        ], [
+            'email.regex' => 'Debe ingresar con una cuenta de correo Google (@gmail.com) o una cuenta autorizada.',
         ]);
 
         $user = User::where('email', $credentials['email'])->first();

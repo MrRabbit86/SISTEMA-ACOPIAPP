@@ -409,4 +409,41 @@ class WebTest extends TestCase
             'password' => 'incorrecta',
         ])->assertStatus(429);
     }
+
+    public function test_registro_y_login_web_validan_correo_google(): void
+    {
+        // 1. Registro rechaza correos que no sean de Google
+        $this->post('/login/registrar', [
+            'tipo' => 'ciudadano',
+            'name' => 'Usuario Hotmail',
+            'email' => 'invalido@hotmail.com',
+            'password' => 'secret1234',
+            'password_confirmation' => 'secret1234',
+            'ci' => '7112233',
+            'zona' => 'Sud',
+            'telefono' => '71234567',
+        ])->assertSessionHasErrors(['email' => 'El correo electrónico debe ser una cuenta válida de Google (@gmail.com).']);
+
+        // 2. Registro acepta correo de Google (@gmail.com)
+        $this->post('/login/registrar', [
+            'tipo' => 'ciudadano',
+            'name' => 'Usuario Google',
+            'email' => 'reciclador.cocha@gmail.com',
+            'password' => 'secret1234',
+            'password_confirmation' => 'secret1234',
+            'ci' => '7112234',
+            'zona' => 'Sud',
+            'telefono' => '71234568',
+        ])->assertRedirect(route('mis-ofertas'));
+
+        $this->assertDatabaseHas('users', ['email' => 'reciclador.cocha@gmail.com']);
+
+        // 3. Cerrar sesión y probar que login rechaza correo de dominio no autorizado
+        $this->post('/logout');
+
+        $this->post('/login', [
+            'email' => 'invalido@yahoo.es',
+            'password' => 'password123',
+        ])->assertSessionHasErrors(['email' => 'Debe ingresar con una cuenta de correo Google (@gmail.com) o una cuenta autorizada.']);
+    }
 }

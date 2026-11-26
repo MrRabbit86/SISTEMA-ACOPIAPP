@@ -56,9 +56,16 @@
                 <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
                     @csrf
                     <div>
-                        <label for="email" class="mb-1 block text-sm font-medium">Correo electrónico</label>
+                        <label for="email" class="mb-1 block text-sm font-medium">Correo electrónico Google</label>
                         <input type="email" name="email" id="email" value="{{ old('email') }}" required autofocus
+                               placeholder="ejemplo@gmail.com"
                                class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                        <p class="mt-1 text-xs text-gray-500 flex items-center gap-1.5">
+                            <svg class="h-3.5 w-3.5 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                            </svg>
+                            Acceso con cuenta Google (@gmail.com) o credenciales autorizadas.
+                        </p>
                     </div>
                     <div>
                         <label for="password" class="mb-1 block text-sm font-medium">Contraseña</label>
@@ -98,9 +105,16 @@
                                class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label for="reg-email" class="mb-1 block text-sm font-medium">Correo electrónico</label>
+                        <label for="reg-email" class="mb-1 block text-sm font-medium">Correo electrónico Google (@gmail.com)</label>
                         <input type="email" name="email" id="reg-email" value="{{ old('email') }}" required
+                               placeholder="tu-correo@gmail.com"
                                class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                        <p class="mt-1 text-xs text-emerald-700 flex items-center gap-1.5 font-medium">
+                            <svg class="h-3.5 w-3.5 text-red-500 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                            </svg>
+                            Obligatorio: debe ser una cuenta de Google activa (@gmail.com).
+                        </p>
                     </div>
                     <div id="campos-ciudadano" class="grid grid-cols-2 gap-3">
                         <div>
