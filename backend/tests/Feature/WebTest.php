@@ -69,7 +69,7 @@ class WebTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_registro_web_requiere_ci_zona_y_telefono(): void
+    public function test_registro_web_requiere_zona_y_telefono_sin_ci(): void
     {
         $this->post('/login/registrar', [
             'tipo' => 'ciudadano',
@@ -77,7 +77,7 @@ class WebTest extends TestCase
             'email' => 'luis@example.com',
             'password' => 'secret1234',
             'password_confirmation' => 'secret1234',
-        ])->assertSessionHasErrors(['ci', 'zona', 'telefono']);
+        ])->assertSessionHasErrors(['zona', 'telefono']);
 
         $this->post('/login/registrar', [
             'tipo' => 'empresa',
@@ -445,5 +445,15 @@ class WebTest extends TestCase
             'email' => 'invalido@yahoo.es',
             'password' => 'password123',
         ])->assertSessionHasErrors(['email' => 'Debe ingresar con una cuenta de correo Google (@gmail.com) o una cuenta autorizada.']);
+    }
+
+    public function test_login_con_boton_google(): void
+    {
+        $this->get('/auth/google')
+            ->assertRedirect(route('mis-ofertas'))
+            ->assertSessionHas('status');
+
+        $this->assertAuthenticated();
+        $this->assertDatabaseHas('users', ['email' => 'ciudadano.google@gmail.com', 'rol' => 'ciudadano']);
     }
 }

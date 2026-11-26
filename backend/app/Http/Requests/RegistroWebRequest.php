@@ -32,7 +32,7 @@ class RegistroWebRequest extends FormRequest
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'telefono' => ['required', 'string', 'regex:/^\d{7,15}$/'],
             'direccion' => ['nullable', 'string', 'max:255'],
-            'ci' => ['nullable', 'required_if:tipo,ciudadano', 'string', 'regex:/^\d{5,12}$/', 'unique:ciudadanos,ci'],
+            'ci' => ['nullable', 'string', 'regex:/^\d{5,12}$/', 'unique:ciudadanos,ci'],
             'zona' => ['nullable', 'required_if:tipo,ciudadano', 'string', 'max:150'],
         ];
     }

@@ -45,13 +45,29 @@
             @endif
 
             <div id="panel-login" class="{{ $mostrarRegistro ? 'hidden' : '' }}">
-                <h2 class="mb-6 text-center text-xl font-semibold">Iniciar sesión</h2>
+                <h2 class="mb-4 text-center text-xl font-semibold">Iniciar sesión</h2>
 
                 @if ($errors->any() && ! $mostrarRegistro)
                     <div class="mb-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200">
                         {{ $errors->first() }}
                     </div>
                 @endif
+
+                <a href="{{ route('login.google') }}"
+                   class="mb-4 flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.33 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"/>
+                    </svg>
+                    <span>Iniciar sesión con Google</span>
+                </a>
+
+                <div class="relative my-4 flex items-center justify-center">
+                    <div class="w-full border-t border-gray-200"></div>
+                    <span class="absolute bg-white px-3 text-xs uppercase tracking-wider text-gray-400">o ingresa con correo</span>
+                </div>
 
                 <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
                     @csrf
@@ -86,7 +102,23 @@
             </div>
 
             <div id="panel-registro" class="{{ $mostrarRegistro ? '' : 'hidden' }}">
-                <h2 class="mb-6 text-center text-xl font-semibold">Crear cuenta</h2>
+                <h2 class="mb-4 text-center text-xl font-semibold">Crear cuenta</h2>
+
+                <a href="{{ route('login.google') }}"
+                   class="mb-4 flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.33 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z"/>
+                    </svg>
+                    <span>Registrarse con Google</span>
+                </a>
+
+                <div class="relative my-4 flex items-center justify-center">
+                    <div class="w-full border-t border-gray-200"></div>
+                    <span class="absolute bg-white px-3 text-xs uppercase tracking-wider text-gray-400">o completa tus datos</span>
+                </div>
 
                 <form method="POST" action="{{ route('registro.store') }}" class="space-y-4">
                     @csrf
@@ -116,19 +148,11 @@
                             Obligatorio: debe ser una cuenta de Google activa (@gmail.com).
                         </p>
                     </div>
-                    <div id="campos-ciudadano" class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="reg-ci" class="mb-1 block text-sm font-medium">Carnet de identidad</label>
-                            <input type="text" name="ci" id="reg-ci" value="{{ old('ci') }}"
-                                   inputmode="numeric" minlength="5" maxlength="12" pattern="\d{5,12}"
-                                   data-solo-enteros placeholder="Solo números"
-                                   class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                        </div>
-                        <div>
-                            <label for="reg-zona" class="mb-1 block text-sm font-medium">Zona</label>
-                            <input type="text" name="zona" id="reg-zona" value="{{ old('zona') }}"
-                                   class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                        </div>
+                    <div id="campos-ciudadano">
+                        <label for="reg-zona" class="mb-1 block text-sm font-medium">Zona</label>
+                        <input type="text" name="zona" id="reg-zona" value="{{ old('zona') }}"
+                               placeholder="Ej: Valle Hermoso / Zona Sur"
+                               class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
                     </div>
                     <div>
                         <label for="reg-password" class="mb-1 block text-sm font-medium">Contraseña (mínimo 8 caracteres)</label>
@@ -196,10 +220,8 @@
 
             document.getElementById('campos-ciudadano').classList.toggle('hidden', esEmpresa);
 
-            const ci = document.getElementById('reg-ci');
             const zona = document.getElementById('reg-zona');
-            ci.required = !esEmpresa;
-            zona.required = !esEmpresa;
+            if (zona) zona.required = !esEmpresa;
 
             const nameLabel = document.getElementById('reg-name-label');
             const nameInput = document.getElementById('reg-name');

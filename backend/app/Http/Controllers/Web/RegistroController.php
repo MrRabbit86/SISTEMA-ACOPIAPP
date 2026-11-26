@@ -36,7 +36,7 @@ class RegistroController extends Controller
                 ]);
             } else {
                 $user->ciudadano()->create([
-                    'ci' => $validated['ci'],
+                    'ci' => $validated['ci'] ?? null,
                     'zona' => $validated['zona'],
                 ]);
             }

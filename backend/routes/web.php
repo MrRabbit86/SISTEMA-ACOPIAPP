@@ -27,6 +27,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])
         ->middleware('throttle:login.web')->name('login.store');
     Route::post('/login/registrar', [RegistroController::class, 'store'])->name('registro.store');
+    Route::get('/auth/google', [LoginController::class, 'loginConGoogle'])->name('login.google');
 });
 
 Route::middleware('auth')->group(function () {
